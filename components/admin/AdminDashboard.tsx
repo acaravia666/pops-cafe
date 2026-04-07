@@ -69,8 +69,8 @@ export default function AdminDashboard() {
         
         <Card className="relative w-full max-w-sm border border-slate-800 bg-slate-900/50 p-8 text-center shadow-2xl backdrop-blur-xl">
           <div className="mb-6 flex justify-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-purple to-purple-600 shadow-inner">
-              <Sparkles className="h-8 w-8 text-white" />
+            <div className="flex h-20 w-auto items-center justify-center rounded-2xl bg-white shadow-inner px-4 py-2">
+              <img src="/logo.png" alt="Pops Logo" className="h-10 w-auto object-contain" />
             </div>
           </div>
           <h1 className="mb-2 font-display text-2xl text-white">Pops Staff Hub</h1>
@@ -101,8 +101,8 @@ export default function AdminDashboard() {
       {/* Sidebar Desktop / Top Nav Mobile */}
       <div className="flex flex-row md:flex-col bg-slate-900 text-slate-300 md:w-72 md:min-h-screen justify-between md:justify-start shadow-xl z-10 transition-all">
         <div className="flex items-center gap-3 p-4 md:p-6 border-b border-slate-800">
-          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-brand-purple text-xl font-bold font-display text-white shadow-inner">
-            P
+          <div className="flex h-10 w-auto flex-shrink-0 items-center justify-center rounded-xl bg-white shadow-inner px-2 py-1">
+            <img src="/logo.png" alt="Logo" className="h-full w-auto object-contain" />
           </div>
           <div className="hidden md:block">
             <h1 className="font-display text-lg text-white leading-tight">Pops Admin</h1>
