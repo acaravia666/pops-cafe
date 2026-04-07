@@ -147,8 +147,7 @@ function MenuList() {
         {/* Header */}
         <header className="mb-10 flex flex-col items-center text-center">
           <img src="/logo.png" alt="Pops Café Logo" className="mb-4 max-h-32 w-auto object-contain drop-shadow" />
-          <h1 className="font-display text-4xl text-brand-purple drop-shadow-sm">Pops Café</h1>
-          <p className="mt-2 text-slate-600">Postres y café para alegrar tu día 💙</p>
+          <h1 className="font-display text-4xl text-brand-purple drop-shadow-sm">Barra de Postres</h1>
         </header>
 
         {/* Menu Sections */}
