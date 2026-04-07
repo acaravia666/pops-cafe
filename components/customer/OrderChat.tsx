@@ -108,24 +108,52 @@ export default function OrderChat({ orderId, initialMessages, token, isStaff }: 
           messages.map(msg => {
             const isMe = msg.sender === (isStaff ? 'staff' : 'customer')
             
+            const renderMessageBody = (text: string, isMe: boolean) => {
+              // Now catches http/https, www. and wa.me/ links
+              const urlRegex = /((?:https?:\/\/|www\.|wa\.me\/)[^\s]+)/g
+              const parts = text.split(urlRegex)
+              return parts.map((part, i) => {
+                if (part.match(urlRegex)) {
+                  // Ensure protocol for link to be valid
+                  const hasProtocol = part.toLowerCase().startsWith('http')
+                  const href = hasProtocol ? part : `https://${part}`
+                  return (
+                    <a
+                      key={i}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={cn(
+                        "underline break-all transition-opacity hover:opacity-80 font-medium",
+                        isMe ? "text-white" : "text-brand-purple"
+                      )}
+                    >
+                      {part}
+                    </a>
+                  )
+                }
+                return part
+              })
+            }
+
             return (
               <div 
                 key={msg.id} 
-                className={cn("flex w-full", isMe ? "justify-end" : "justify-start")}
+                className={cn("flex w-full animate-in fade-in slide-in-from-bottom-2 duration-300", isMe ? "justify-end" : "justify-start")}
               >
                 <div 
                   className={cn(
-                    "max-w-[85%] rounded-2xl px-4 py-2 text-sm leading-relaxed",
+                    "max-w-[85%] rounded-2xl px-4 py-2 text-sm leading-relaxed shadow-sm",
                     isMe 
                       ? isStaff 
                         ? "bg-brand-purple text-white rounded-br-sm" 
                         : "bg-brand-coral text-white rounded-br-sm"
                       : isStaff
-                        ? "bg-brand-coral/10 text-slate-800 rounded-bl-sm"
-                        : "bg-brand-purple/10 text-slate-800 rounded-bl-sm"
+                        ? "bg-brand-coral/10 text-slate-800 rounded-bl-sm border border-brand-coral/10"
+                        : "bg-brand-purple/10 text-slate-800 rounded-bl-sm border border-brand-purple/10"
                   )}
                 >
-                  {msg.body}
+                  {renderMessageBody(msg.body, isMe)}
                 </div>
               </div>
             )
